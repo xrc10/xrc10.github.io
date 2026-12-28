@@ -1,0 +1,98 @@
+/* All figures have a complete static view. Motion highlights the sequence of steps. */
+article svg {
+  width: 100%;
+  display: block;
+  background: #f4f8f8;
+  border-radius: 5px;
+  font: 14px Arial, sans-serif;
+  text-anchor: middle;
+  fill: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+.line { fill: none; stroke: #405662; }
+.light { fill: none; stroke: #a9bfc4; stroke-width: 1.5; }
+.route { fill: none; stroke: #00857c; stroke-width: 3; }
+.paper { fill: white; stroke: #829ba3; stroke-width: 1.5; }
+.mint { fill: #d3efea; stroke: #16847e; stroke-width: 1.5; }
+.teal { fill: var(--teal); font-weight: bold; }
+.gold { fill: #d88324; }
+.note { font-size: 13px; fill: #465f6a; }
+.bold { font-weight: 600; }
+.dotted { stroke-dasharray: 4 5; }
+
+.playing .visible :is(.first, .second, .third, .trace, .grow, .move) {
+  animation: var(--effect, reveal) 6s ease-in-out infinite;
+}
+.first { --effect: first; }
+.second { --effect: second; }
+.trace { --effect: trace; }
+.playing .visible .trace { stroke-dasharray: 1; }
+.grow { --effect: grow; transform-box: fill-box; transform-origin: center bottom; }
+@keyframes first {
+  0%, 100% { opacity: .72; }
+  15%, 90% { opacity: 1; }
+}
+@keyframes second {
+  0%, 18%, 100% { opacity: .5; }
+  37%, 90% { opacity: 1; }
+}
+@keyframes reveal {
+  0%, 42%, 100% { opacity: .45; }
+  62%, 90% { opacity: 1; }
+}
+@keyframes trace {
+  0%, 10% { stroke-dashoffset: 1; }
+  55%, 90% { stroke-dashoffset: 0; opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes grow {
+  0%, 25%, 100% { transform: scaleY(.24); }
+  55%, 90% { transform: scaleY(1); }
+}
+
+.jaw-left { --effect: close-left; }
+.jaw-right { --effect: close-right; }
+@keyframes close-left {
+  0%, 50%, 100% { transform: translateX(-12px); }
+  70%, 90% { transform: translateX(0); }
+}
+@keyframes close-right {
+  0%, 50%, 100% { transform: translateX(12px); }
+  70%, 90% { transform: translateX(0); }
+}
+
+.box { --effect: localize; }
+.overlap { --effect: reward; transform-box: fill-box; transform-origin: left; }
+@keyframes localize {
+  0%, 15%, 100% { transform: translate(-45px, -15px); }
+  60%, 85% { transform: translate(0, 0); }
+}
+@keyframes reward {
+  0%, 15%, 100% { transform: scaleX(.22); }
+  60%, 85% { transform: scaleX(1); }
+}
+
+.ball { --effect: pass; }
+@keyframes pass {
+  0%, 10% { transform: translateX(-41px); }
+  35% { transform: translateY(-12px); }
+  60%, 92% { transform: translateX(41px); opacity: 1; }
+  100% { transform: translateX(41px); opacity: 0; }
+}
+
+/* The student starts near a uniform distribution, then approaches the teacher. */
+#cross-distill rect.move {
+  --effect: distill;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  vector-effect: non-scaling-stroke;
+}
+.negative { --initial: 3.33; }
+.neutral { --initial: 1.67; }
+.positive { --initial: .48; }
+@keyframes distill {
+  0%, 36%, 100% { transform: scaleY(var(--initial)); }
+  65%, 90% { transform: scaleY(1); }
+}
