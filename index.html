@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ruochen Xu — Embodied AI Researcher at Galbot</title>
     <meta name="description" content="Ruochen Xu’s research on robot navigation, manipulation, vision-language models and natural language processing. Selected publications with animated diagrams.">
-    <link rel="stylesheet" href="styles.css?v=2">
-    <link rel="stylesheet" href="figures.css">
-    <script defer src="figures.js"></script>
+    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="figures.css?v=3">
+    <script defer src="figures.js?v=3"></script>
   </head>
   <body id="top">
     <header>
@@ -17,8 +17,12 @@
       </div>
       <img src="photo.jpg" alt="Ruochen Xu" width="176" height="208">
       <div class="bio">
-        <p>I study how robots use language and vision to navigate and manipulate objects. My research also spans multimodal reasoning, tool use and the evaluation of language models.</p>
-        <p>Previously, I was a Principal Scientist at Om AI and a Senior Researcher at Microsoft AI. I received my Ph.D. and M.S. from the <a href="https://www.lti.cs.cmu.edu/">Language Technologies Institute</a> at <a href="https://www.cmu.edu/">Carnegie Mellon University</a>, advised by <a href="https://www.cs.cmu.edu/~yiming/">Yiming Yang</a>, and my B.S. in <a href="https://www.ee.tsinghua.edu.cn/en/">Electronic Engineering</a> from <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>.</p>
+        <p>I study how robots translate language instructions into long sequences of actions. At Galbot, I develop and evaluate foundation models for navigation and mobile manipulation.</p>
+        <details id="background">
+          <summary>Industry experience &amp; education</summary>
+          <p>As a Principal Scientist at Om AI, I delivered systems that combined AI agents and vision-language models for enterprise customers. Earlier, as a Senior Researcher at Microsoft AI, I helped develop the meeting summarization feature that shipped in Microsoft Teams.</p>
+          <p>I received my Ph.D. and M.S. from the <a href="https://www.lti.cs.cmu.edu/">Language Technologies Institute</a> at <a href="https://www.cmu.edu/">Carnegie Mellon University</a>, advised by <a href="https://www.cs.cmu.edu/~yiming/">Yiming Yang</a>, and my B.S. in <a href="https://www.ee.tsinghua.edu.cn/en/">Electronic Engineering</a> from <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>.</p>
+        </details>
       </div>
       <nav aria-label="Contact and profiles">
         <a href="mailto:xuruochen@galbot.com">xuruochen@galbot.com</a>
@@ -29,15 +33,15 @@
       </nav>
     </header>
 
-    <main>
-      <section id="publications" aria-labelledby="selected">
+    <main id="publications">
+      <section id="selected" aria-labelledby="embodied">
         <div class="section-head">
-          <h2 id="selected">Selected Publications</h2>
-          <button id="motion" hidden>Play diagrams</button>
+          <h2 id="embodied">Embodied AI</h2>
+          <label hidden><input id="motion" type="checkbox"> Autoplay diagrams</label>
         </div>
 
         <article id="naviwam">
-          <svg viewBox="0 0 360 204" role="img" aria-label="A shared model learns a route and the visual features of the next frame from the same hallway view.">
+          <svg viewBox="0 0 360 204" role="img" aria-label="Training uses waypoint and next-frame prediction. Only waypoints are needed to navigate at test time.">
             <text x="76" y="42" class="bold">“Turn right”</text>
             <g class="first">
               <rect x="15" y="56" width="123" height="91" rx="3" class="paper"/>
@@ -49,11 +53,14 @@
               <path class="route" d="M74 137Q73 111 112 112M105 107L113 112L105 117"/>
             </g>
             <text x="76" y="168" class="note">Visual history</text>
-            <path class="line" d="M139 102H161M195 102H206V47H226M220 42L226 47L220 52M206 102V144H226M220 139L226 144L220 149"/>
+            <path class="line" d="M139 102H161M195 102H206V47H226M220 42L226 47L220 52"/>
+            <path class="line auxiliary" d="M206 102V144H226M220 139L226 144L220 149"/>
             <g class="second">
               <rect x="158" y="84" width="39" height="36" rx="6" class="mint"/>
               <path class="route" d="M166 96L177 91L189 96L177 101ZM166 102L177 107L189 102M166 108L177 113L189 108" style="stroke-width:1.8"/>
             </g>
+            <text x="177" y="136" class="note">Shared</text>
+            <text x="177" y="151" class="note">model</text>
             <path class="light" d="M250 65V23H325M280 65V49H325"/>
             <path class="route trace" pathLength="1" d="M265 65V49Q265 36 280 36H317"/>
             <g class="teal third">
@@ -61,19 +68,27 @@
               <path d="M324 36L314 30V42Z"/>
             </g>
             <text x="286" y="86" class="teal">Waypoints</text>
-            <g class="third">
-              <rect x="252" y="115" width="68" height="51" rx="2" fill="#d3efea"/>
-              <path fill="#7cc9bf" d="M252 115H269V132H286V149H269V166H252ZM303 115H320V149H303Z"/>
-              <path fill="#178982" d="M269 132H286V149H269ZM303 149H320V166H303Z"/>
-              <path stroke="white" d="M269 115V166M286 115V166M303 115V166M252 132H320M252 149H320"/>
+            <text class="note" x="286" y="102">Train + test</text>
+            <g class="auxiliary">
+              <g transform="translate(28 10) scale(.9)">
+                <rect x="252" y="115" width="68" height="51" rx="2" fill="#d3efea"/>
+                <path fill="#7cc9bf" d="M252 115H269V132H286V149H269V166H252ZM303 115H320V149H303Z"/>
+                <path fill="#178982" d="M269 132H286V149H269ZM303 149H320V166H303Z"/>
+                <path stroke="white" d="M269 115V166M286 115V166M303 115V166M252 132H320M252 149H320"/>
+              </g>
+              <text x="286" y="176" class="teal">Frame features</text>
+              <text x="286" y="192" class="note">Training only</text>
             </g>
-            <text x="286" y="186" class="teal">Frame features</text>
           </svg>
           <div class="citation">
             <p class="venue">ICLR 2027 <span>Accepted</span></p>
             <h3><a href="https://arxiv.org/abs/2612.30565">NaviWAM: Coupled World–Action Prediction for Embodied Navigation</a></h3>
-            <p class="authors">Lu Yue, Jiahang Liu, Siyuan Li, Pengju Tian, Qi Su, Zirui Zhou, Tianyu Xu, Minghan Li, Wenbo Cui, Zhiyong Wang, <strong>Ruochen Xu</strong>, Feitian Zhang, Zhizheng Zhang, He Wang</p>
-            <p class="summary">A shared model predicts waypoints and the next frame’s visual features. The second task lets NaviWAM learn from videos without action labels. At test time it predicts only waypoints.</p>
+            <details class="authors">
+              <summary>Lu Yue et al., including <strong>Ruochen Xu</strong> · My role</summary>
+              <p>Lu Yue, Jiahang Liu, Siyuan Li, Pengju Tian, Qi Su, Zirui Zhou, Tianyu Xu, Minghan Li, Wenbo Cui, Zhiyong Wang, <strong>Ruochen Xu</strong>, Feitian Zhang, Zhizheng Zhang, He Wang</p>
+              <p class="role">I helped design the controlled comparisons.</p>
+            </details>
+            <p class="summary">NaviWAM learns from videos without action labels by predicting the next frame’s visual features. At test time it predicts only waypoints, reaching 63.6% success on RxR-CE.</p>
             <div class="links">
               <a href="https://arxiv.org/abs/2612.30565">Paper</a>
               <a href="https://openreview.net/forum?id=ehW2Rqzfcc">OpenReview</a>
@@ -92,20 +107,25 @@
               <rect x="126" y="59" width="62" height="26" rx="3"/>
               <path d="M132 72H148M140 64V80"/>
             </g>
-            <path class="light dotted" d="M45 133H77Q89 133 89 121Q89 114 99 114H155Q171 114 171 97V83"/>
-            <path class="route trace" pathLength="1" d="M45 133H77Q89 133 89 121Q89 114 99 114H155Q171 114 171 97V83"/>
-            <circle class="mint" cx="44" cy="133" r="10"/>
-            <path class="teal" d="M50 133L40 128V138Z"/>
+            <path class="light dotted" d="M45 133H77Q89 133 89 121Q89 114 99 114H155Q171 114 171 97"/>
+            <path class="route trace" pathLength="1" d="M45 133H77Q89 133 89 121Q89 114 99 114H155Q171 114 171 97"/>
+            <path class="route move reach" pathLength="1" d="M171 94V81"/>
+            <g class="move robot">
+              <circle class="mint" r="9"/>
+              <path class="teal" d="M5 0L-4 -5V5Z"/>
+            </g>
             <rect class="gold" x="165" y="69" width="12" height="12" rx="1"/>
             <circle class="light" cx="171" cy="75" r="15"/>
             <path class="light dotted" d="M185 69L254 52M184 83L242 140"/>
             <circle class="paper" cx="282" cy="105" r="59"/>
-            <path class="mint" d="M270 56H294V73H303V85H261V73H270Z"/>
-            <path class="line" d="M275 66H289"/>
-            <rect x="265" y="110" width="34" height="34" rx="3" class="gold"/>
-            <g class="line" style="stroke-width:5">
-              <path class="move jaw-left" d="M269 86L255 102V128H262"/>
-              <path class="move jaw-right" d="M295 86L309 102V128H302"/>
+            <g class="move lift">
+              <path class="mint" d="M270 56H294V73H303V85H261V73H270Z"/>
+              <path class="line" d="M275 66H289"/>
+              <rect x="265" y="110" width="34" height="34" rx="3" class="gold"/>
+              <g class="line" style="stroke-width:5">
+                <path class="move jaw-left" d="M269 86L255 102V128H263"/>
+                <path class="move jaw-right" d="M295 86L309 102V128H301"/>
+              </g>
             </g>
             <text class="teal" x="109" y="182">Navigate</text>
             <text class="teal" x="282" y="182">Grasp</text>
@@ -113,8 +133,12 @@
           <div class="citation">
             <p class="venue">arXiv 2026</p>
             <h3><a href="https://arxiv.org/abs/2612.20732">Nav2Manip: Bridging Long-Horizon Navigation and Physical Manipulation with a Unified Model</a></h3>
-            <p class="authors">Jiahang Liu, Tianyu Xu, Wenbo Cui, Renshuo Chi, Zhiyong Wang, Lu Yue, Minghan Li, Jiawei Chen, <strong>Ruochen Xu</strong>, Zhizheng Zhang, He Wang</p>
-            <p class="summary">One policy controls the robot’s base and arm from the first turn to the final grasp. It uses past observations to stay on course and the current view to guide the gripper.</p>
+            <details class="authors">
+              <summary>Jiahang Liu et al., including <strong>Ruochen Xu</strong> · My role</summary>
+              <p>Jiahang Liu, Tianyu Xu, Wenbo Cui, Renshuo Chi, Zhiyong Wang, Lu Yue, Minghan Li, Jiawei Chen, <strong>Ruochen Xu</strong>, Zhizheng Zhang, He Wang</p>
+              <p class="role">I helped check that the benchmark instructions were accurate and unambiguous.</p>
+            </details>
+            <p class="summary">A single policy guides the robot across rooms and controls its arm for the final grasp. Trained entirely in simulation, it transfers to real robots without fine-tuning.</p>
             <div class="links">
               <a href="https://arxiv.org/abs/2612.20732">Paper</a>
               <a href="https://pku-epic.github.io/Nav2Manip-Web/">Project</a>
@@ -123,397 +147,465 @@
         </article>
 
         <article id="astra">
-          <svg viewBox="0 0 360 204" role="img" aria-label="Astra either generates actions directly or guides a learned robot policy with task decisions.">
-            <text x="90" y="27" class="bold">Direct control</text>
-            <text x="269" y="27" class="bold">Hybrid control</text>
-            <path class="light" d="M180 20V184"/>
+          <svg viewBox="0 0 360 204" role="img" aria-label="Direct control uses Astra’s commands. Hybrid control adds a learned policy. In navigation Astra repeatedly chooses actions from camera views and checks the results.">
+            <text x="18" y="27" text-anchor="start" class="bold">Direct</text>
+            <text x="18" y="62" text-anchor="start" class="bold">Hybrid</text>
             <g class="first">
-              <rect x="42" y="41" width="96" height="30" rx="5" class="mint"/>
-              <text x="90" y="61" class="teal">GPT-6 Astra</text>
-              <rect x="221" y="41" width="96" height="30" rx="5" class="mint"/>
-              <text x="269" y="61" class="teal">GPT-6 Astra</text>
+              <rect class="mint" x="81" y="9" width="57" height="26" rx="4"/>
+              <text class="teal" x="109" y="27">Astra</text>
+              <path class="line" d="M143 22H266M260 17L266 22L260 27"/>
+              <text x="307" y="27">Actions</text>
             </g>
             <g class="second">
-              <path class="line" d="M90 72V124M85 118L90 124L95 118M269 72V92M264 87L269 92L274 87M269 121V130M265 126L269 130L273 126"/>
-              <text x="51" y="103" class="note">Actions</text>
-              <text x="237" y="88" class="note">Goal</text>
-              <rect x="211" y="95" width="116" height="24" rx="4" class="paper"/>
-              <text x="269" y="112">Learned policy</text>
+              <rect class="mint" x="81" y="44" width="57" height="26" rx="4"/>
+              <text class="teal" x="109" y="62">Astra</text>
+              <path class="line" d="M143 57H157M152 52L157 57L152 62M252 57H266M261 52L266 57L261 62"/>
+              <rect x="162" y="44" width="85" height="26" rx="4" class="paper"/>
+              <text x="204" y="62">Policy</text>
+              <text x="307" y="62">Actions</text>
             </g>
-            <g id="arm">
-              <path class="line" d="M42 181H139M48 180L58 169H79L89 180M68 169L61 140L100 133L116 147" style="stroke-width:4"/>
-              <circle class="mint" cx="61" cy="140" r="7"/><circle class="mint" cx="100" cy="133" r="7"/>
-              <path class="route" d="M116 147V153M104 165V154H128V165"/>
-              <rect x="109" y="166" width="14" height="14" rx="2" class="gold"/>
+            <path class="light" d="M17 84H343"/>
+            <text x="180" y="105" class="bold">Navigation</text>
+            <g class="third">
+              <rect class="paper" x="18" y="118" width="84" height="30" rx="4"/>
+              <text x="60" y="138">RGB view</text>
+              <path class="line" d="M105 133H143M137 128L143 133L137 138M217 133H255M249 128L255 133L249 138"/>
+              <rect class="mint" x="148" y="118" width="64" height="30" rx="4"/>
+              <text x="180" y="138" class="teal">Astra</text>
+              <rect class="paper" x="260" y="118" width="82" height="30" rx="4"/>
+              <text x="301" y="138">Move</text>
             </g>
-            <use class="third" href="#arm" x="179" y="2"/>
+            <path class="route move feedback" pathLength="1" d="M301 152V173H60V153M55 159L60 153L65 159"/>
+            <text class="note" x="180" y="192">Observe again until STOP</text>
           </svg>
           <div class="citation">
             <p class="venue">arXiv 2026</p>
-            <h3><a href="https://arxiv.org/abs/2609.38537">Systematically Exploring the Capabilities of GPT-6 Astra as Embodied Policies</a></h3>
+            <h3><a href="https://arxiv.org/abs/2609.38537">Systematically Exploring the Capabilities of <span class="term">GPT-6 Astra</span> as Embodied Policies</a></h3>
             <details class="authors">
-              <summary>Galbot Team, including <strong>Ruochen Xu</strong> <span>All authors</span></summary>
+              <summary>Galbot Team, including <strong>Ruochen Xu</strong> · My role</summary>
               <p>Xuchuan Chen, Xiaoqian Cheng, Yu Deng, Lihe Ding, Shaocong Dong, Xiangjun Gao, Haozhe Jia, Zekai Li, Zhoujian Li, Yunrui Lian, Sikai Liang, Chenghuai Lin, Dairu Liu, Jiahang Liu, Qingtao Liu, Yuxuan Ma, Zekun Qi, Jiayi Su, He Wang, <strong>Ruochen Xu</strong>, Tianyu Xu, Xudong Xu, Zhe Xu, Mi Yan, Siming Yan, Li Yi, Ruixi Yu, Jinlu Zhang, Yintianrun Zhang, Zhikai Zhang, Zhizheng Zhang, Yixin Zheng, Weiyi Zhu</p>
+              <p class="role">I tracked progress on the navigation and mobile manipulation evaluations and helped shape the report’s narrative.</p>
             </details>
-            <p class="summary">We test GPT-6 Astra across six robotics domains. In one setup, Astra adjusts the target and a learned policy controls the gripper. Together they complete 48% of tasks on the evaluated RoboDojo subset.</p>
+            <p class="summary">We evaluated GPT-6 Astra across six robotics domains. Using camera images without maps or pose data, Astra completed 46 of the 50 English RxR episodes we tested (92%).</p>
             <div class="links">
               <a href="https://arxiv.org/abs/2609.38537">Paper</a>
               <a href="https://galaxygeneralrobotics.github.io/astra-policy/">Project</a>
             </div>
           </div>
         </article>
+      </section>
 
-        <article id="vlm-r1">
-          <svg viewBox="0 0 360 204" role="img" aria-label="A model earns a higher overlap reward as its predicted box approaches the annotated box around a mug.">
-            <text x="102" y="29" class="bold">“Find the mug”</text>
-            <rect class="paper" x="21" y="43" width="162" height="116" rx="4"/>
-            <path class="light" d="M22 128H182M22 139H182"/>
-            <path class="line" d="M142 89C169 83 165 117 139 112" style="stroke-width:5"/>
-            <path class="mint" d="M85 76H144L140 119Q139 129 129 129H100Q90 129 89 119Z"/>
-            <ellipse cx="114.5" cy="76" rx="29.5" ry="6" class="mint"/>
-            <path class="light" d="M107 65Q103 61 108 56M119 65Q115 61 120 56"/>
-            <path class="line dotted" d="M82 68H162V132H82Z"/>
-            <path class="route move box" d="M79 70H159V134H79Z"/>
-            <path class="line" d="M194 102H222M216 97L222 102L216 107"/>
-            <text x="281" y="70" class="bold">IoU reward</text>
-            <rect class="paper" x="234" y="92" width="94" height="20" rx="2"/>
-            <rect class="teal move overlap" x="236" y="94" width="81" height="16" rx="1"/>
-            <text x="235" y="133" class="note">0</text><text x="328" y="133" class="note">1</text>
-            <path class="line dotted" d="M36 181H65"/><text x="112" y="186">Annotation</text>
-            <path class="route" d="M202 181H231"/><text x="274" y="186">Prediction</text>
-          </svg>
-          <div class="citation">
-            <p class="venue">arXiv 2025</p>
-            <h3><a href="https://arxiv.org/abs/2504.07615">VLM-R1: A Stable and Generalizable R1-style Large Vision-Language Model</a></h3>
-            <p class="authors">Haozhan Shen, Peng Liu, Jingcheng Li, Chunxin Fang, Yibo Ma, Jiajia Liao, Qiaoli Shen, Zilun Zhang, Kangjia Zhao, Qianqian Zhang, <strong>Ruochen Xu</strong>, Tiancheng Zhao</p>
-            <p class="summary">VLM-R1 uses visual annotations to reward correct predictions. For example, the overlap between a predicted box and the annotated box tells the model how well it located an object.</p>
-            <div class="links">
-              <a href="https://arxiv.org/abs/2504.07615">Paper</a>
-              <a href="https://github.com/om-ai-lab/VLM-R1">Code</a>
-            </div>
-          </div>
-        </article>
+      <section id="prior" aria-labelledby="prior-title">
+        <h2 class="section-head" id="prior-title">Selected Prior Work</h2>
+        <div class="highlights">
 
-        <article id="rho">
-          <svg viewBox="0 0 360 204" role="img" aria-label="Tokens with the highest loss relative to the reference model are selected for training.">
-            <text x="180" y="29" class="bold">Token loss − reference loss</text>
-            <path class="light" d="M25 105H335"/>
-            <g class="grow">
-              <path fill="#bcced2" d="M33 105V88H55V105ZM111 105V75H133V105ZM150 105V93H172V105ZM228 105V83H250V105ZM267 105V70H289V105Z"/>
-              <path class="teal" d="M72 105V49H94V105ZM189 105V59H211V105ZM306 105V40H328V105Z"/>
-            </g>
-            <path class="light dotted second" d="M25 65H335"/>
-            <g class="third mint">
-              <rect x="66" y="114" width="34" height="29" rx="4"/>
-              <rect x="183" y="114" width="34" height="29" rx="4"/>
-              <rect x="300" y="114" width="34" height="29" rx="4"/>
-            </g>
-            <g class="bold">
-              <text x="44" y="134">If</text><text x="83" y="134">x</text>
-              <text x="122" y="134">=</text><text x="161" y="134">3</text>
-              <text x="200" y="134">then</text><text x="239" y="134">x²</text>
-              <text x="278" y="134">=</text><text x="317" y="134">9</text>
-            </g>
-            <g class="third">
-              <path class="route" d="M83 149V159H317V149M200 149V159M180 159V166" style="stroke-width:1.8"/>
-              <text class="teal" x="180" y="185">Train on selected tokens</text>
-            </g>
-          </svg>
-          <div class="citation">
-            <p class="venue">NeurIPS 2024 <span>Best Paper Runner-Up</span></p>
-            <h3><a href="https://arxiv.org/abs/2404.07965">Rho-1: Not All Tokens Are What You Need</a></h3>
-            <p class="authors">Zhenghao Lin, Zhibin Gou, Yeyun Gong, Xiao Liu, Yelong Shen, <strong>Ruochen Xu</strong>, Chen Lin, Yujiu Yang, Jian Jiao, Nan Duan, Weizhu Chen</p>
-            <p class="summary">Rho-1 compares its prediction loss on each token with a reference model’s loss. It trains on tokens where that gap is largest.</p>
-            <div class="links">
-              <a href="https://arxiv.org/abs/2404.07965">Paper</a>
-              <a href="https://github.com/microsoft/rho">Code</a>
+          <article id="geval">
+            <svg viewBox="0 0 360 204" role="img" aria-label="GPT-4 applies a rubric. Rating probabilities of 0.1, 0.6 and 0.3 for scores 3, 4 and 5 give an expected score of 4.2.">
+              <text class="bold" x="85" y="29">Evaluation steps</text>
+              <g class="first">
+                <rect class="paper" x="23" y="46" width="124" height="108" rx="4"/>
+                <path class="light" d="M61 73H128M61 100H113M61 127H121"/>
+                <path class="route" d="M35 72L41 78L51 65M35 99L41 105L51 92M35 126L41 132L51 119"/>
+              </g>
+              <text class="note" x="85" y="181">GPT-4 rubric</text>
+              <path class="line" d="M158 101H185M178 95L185 101L178 107"/>
+              <text class="bold" x="267" y="29">Rating probability</text>
+              <path class="light" d="M200 120H335"/>
+              <path class="teal grow" d="M257 120V108H275V120ZM284 120V48H302V120ZM311 120V84H329V120Z"/>
+              <text x="212" y="139">1</text><text x="239" y="139">2</text><text x="266" y="139">3</text><text x="293" y="139">4</text><text x="320" y="139">5</text>
+              <g class="third">
+                <text x="266" y="101" class="note">.1</text><text x="293" y="63" fill="white" font-size="13">.6</text><text x="320" y="77" class="note">.3</text>
+                <text x="267" y="181" class="teal">Score = 4.2 / 5</text>
+              </g>
+            </svg>
+            <div class="citation">
+              <p class="venue">EMNLP 2023</p>
+              <h3><a href="https://aclanthology.org/2023.emnlp-main.153/">G-Eval: NLG Evaluation Using <span class="term">GPT-4</span> with Better Human Alignment</a></h3>
+              <details class="authors">
+                <summary>Yang Liu et al., including <strong>Ruochen Xu</strong></summary>
+                <p>Yang Liu, Dan Iter, Yichong Xu, Shuohang Wang, <strong>Ruochen Xu</strong>, Chenguang Zhu</p>
+              </details>
+              <p class="summary">GPT-4 turns a rubric into a series of checks. The final score weights each rating by its probability.</p>
+              <div class="links">
+                <a href="https://aclanthology.org/2023.emnlp-main.153/">Paper</a>
+                <a href="https://github.com/nlpyang/geval">Code</a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+
+          <article id="rho">
+            <svg viewBox="0 0 360 204" role="img" aria-label="Tokens with the highest loss relative to the reference model are selected for training.">
+              <text x="180" y="29" class="bold">Token loss − reference loss</text>
+              <path class="light" d="M25 105H335"/>
+              <g class="grow">
+                <path fill="#bcced2" d="M33 105V88H55V105ZM111 105V75H133V105ZM150 105V93H172V105ZM228 105V83H250V105ZM267 105V70H289V105Z"/>
+                <path class="teal" d="M72 105V49H94V105ZM189 105V59H211V105ZM306 105V40H328V105Z"/>
+              </g>
+              <path class="light dotted second" d="M25 65H335"/>
+              <g class="third mint">
+                <rect x="66" y="114" width="34" height="29" rx="4"/>
+                <rect x="183" y="114" width="34" height="29" rx="4"/>
+                <rect x="300" y="114" width="34" height="29" rx="4"/>
+              </g>
+              <g class="bold">
+                <text x="44" y="134">If</text><text x="83" y="134">x</text>
+                <text x="122" y="134">=</text><text x="161" y="134">3</text>
+                <text x="200" y="134">then</text><text x="239" y="134">x²</text>
+                <text x="278" y="134">=</text><text x="317" y="134">9</text>
+              </g>
+              <g class="third">
+                <path class="route" d="M83 149V159H317V149M200 149V159M180 159V166" style="stroke-width:1.8"/>
+                <text class="teal" x="180" y="185">Train on selected tokens</text>
+              </g>
+            </svg>
+            <div class="citation">
+              <p class="venue">NeurIPS 2024 <span>Best Paper Runner-Up</span></p>
+              <h3><a href="https://arxiv.org/abs/2404.07965">Rho-1: Not All Tokens Are What You Need</a></h3>
+              <details class="authors">
+                <summary>Zhenghao Lin et al., including <strong>Ruochen Xu</strong></summary>
+                <p>Zhenghao Lin, Zhibin Gou, Yeyun Gong, Xiao Liu, Yelong Shen, <strong>Ruochen Xu</strong>, Chen Lin, Yujiu Yang, Jian Jiao, Nan Duan, Weizhu Chen</p>
+              </details>
+              <p class="summary">Rho-1 trains on tokens where its prediction loss exceeds a reference model’s loss by the largest margin.</p>
+              <div class="links">
+                <a href="https://arxiv.org/abs/2404.07965">Paper</a>
+                <a href="https://github.com/microsoft/rho">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="vlm-r1">
+            <svg viewBox="0 0 360 204" role="img" aria-label="A model earns a higher overlap reward as its predicted box approaches the annotated box around a mug.">
+              <text x="102" y="29" class="bold">“Find the mug”</text>
+              <rect class="paper" x="21" y="43" width="162" height="116" rx="4"/>
+              <path class="light" d="M22 128H182M22 139H182"/>
+              <path class="line" d="M142 89C169 83 165 117 139 112" style="stroke-width:5"/>
+              <path class="mint" d="M85 76H144L140 119Q139 129 129 129H100Q90 129 89 119Z"/>
+              <ellipse cx="114.5" cy="76" rx="29.5" ry="6" class="mint"/>
+              <path class="light" d="M107 65Q103 61 108 56M119 65Q115 61 120 56"/>
+              <path class="line dotted" d="M82 68H162V132H82Z"/>
+              <path class="route move box" d="M79 70H159V134H79Z"/>
+              <path class="line" d="M194 102H222M216 97L222 102L216 107"/>
+              <text x="281" y="70" class="bold">IoU reward</text>
+              <rect class="paper" x="234" y="92" width="94" height="20" rx="2"/>
+              <rect class="teal move overlap" x="236" y="94" width="81" height="16" rx="1"/>
+              <text x="235" y="133" class="note">0</text><text x="328" y="133" class="note">1</text>
+              <path class="line dotted" d="M36 181H65"/><text x="112" y="186">Annotation</text>
+              <path class="route" d="M202 181H231"/><text x="274" y="186">Prediction</text>
+            </svg>
+            <div class="citation">
+              <p class="venue">arXiv 2025</p>
+              <h3><a href="https://arxiv.org/abs/2504.07615">VLM-R1: A Stable and Generalizable R1-style Large Vision-Language Model</a></h3>
+              <details class="authors">
+                <summary>Haozhan Shen et al., including <strong>Ruochen Xu</strong></summary>
+                <p>Haozhan Shen, Peng Liu, Jingcheng Li, Chunxin Fang, Yibo Ma, Jiajia Liao, Qiaoli Shen, Zilun Zhang, Kangjia Zhao, Qianqian Zhang, <strong>Ruochen Xu</strong>, Tiancheng Zhao</p>
+              </details>
+              <p class="summary">VLM-R1 uses visual annotations as rewards. For example, box overlap tells the model how well it located an object.</p>
+              <div class="links">
+                <a href="https://arxiv.org/abs/2504.07615">Paper</a>
+                <a href="https://github.com/om-ai-lab/VLM-R1">Code</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="earlier" aria-labelledby="earlier-title">
+        <h2 class="section-head" id="earlier-title">Earlier Publications</h2>
 
         <article id="sciagent">
-          <svg viewBox="0 0 360 204" role="img" aria-label="A problem about a circle leads to retrieval of a geometry tool and a calculation of its area.">
-            <text x="180" y="28" class="bold">What is the area of this circle?</text>
-            <g class="first">
-              <circle class="mint" cx="59" cy="105" r="39"/>
-              <path class="line" d="M59 105H98"/>
-              <circle cx="59" cy="105" r="3"/>
-              <text x="76" y="97">3</text>
-            </g>
-            <path class="line" d="M105 105H124M118 100L124 105L118 110M235 105H254M248 100L254 105L248 110"/>
-            <rect class="paper" x="132" y="54" width="96" height="28" rx="4"/>
-            <text x="180" y="73" class="note">volume(h, r)</text>
-            <rect class="paper" x="132" y="128" width="96" height="28" rx="4"/>
-            <text x="180" y="147" class="note">length(r)</text>
-            <g class="second">
-              <rect class="mint" x="132" y="91" width="96" height="28" rx="4"/>
-              <text x="180" y="110" class="teal">area(r)</text>
-            </g>
-            <g class="third">
-              <text x="299" y="97">π × 3²</text>
-              <text x="299" y="124" class="teal" font-size="20">9π</text>
-            </g>
-            <text x="59" y="181" class="note">Problem</text>
-            <text x="180" y="181" class="note">Retrieve tool</text>
-            <text x="299" y="181" class="note">Calculate</text>
-          </svg>
-          <div class="citation">
-            <p class="venue">EMNLP 2024</p>
-            <h3><a href="https://aclanthology.org/2024.emnlp-main.880/">SciAgent: Tool-Augmented Language Models for Scientific Reasoning</a></h3>
-            <p class="authors">Yubo Ma, Zhibin Gou, Junheng Hao, <strong>Ruochen Xu</strong>, Shuohang Wang, Liangming Pan, Yujiu Yang, Yixin Cao, Aixin Sun</p>
-            <p class="summary">SciAgent retrieves relevant tools, reads their documentation and decides whether to call a tool to solve a scientific problem.</p>
-            <div class="links">
-              <a href="https://aclanthology.org/2024.emnlp-main.880/">Paper</a>
-              <a href="https://www.microsoft.com/en-us/research/publication/sciagent-tool-augmented-language-models-for-scientific-reasoning/">Project</a>
+          <details>
+            <summary>
+              <span class="venue">EMNLP 2024</span>
+              <span class="paper-title">SciAgent: Tool-Augmented Language Models for Scientific Reasoning</span>
+            </summary>
+            <div class="paper-body">
+              <svg viewBox="0 0 360 204" role="img" aria-label="A problem about a circle leads to retrieval of a geometry tool and a calculation of its area.">
+                <text x="180" y="28" class="bold">What is the area of this circle?</text>
+                <g class="first">
+                  <circle class="mint" cx="59" cy="105" r="39"/>
+                  <path class="line" d="M59 105H98"/>
+                  <circle cx="59" cy="105" r="3"/>
+                  <text x="76" y="97">3</text>
+                </g>
+                <path class="line" d="M105 105H124M118 100L124 105L118 110M235 105H254M248 100L254 105L248 110"/>
+                <rect class="paper" x="132" y="54" width="96" height="28" rx="4"/>
+                <text x="180" y="73" class="note">volume(h, r)</text>
+                <rect class="paper" x="132" y="128" width="96" height="28" rx="4"/>
+                <text x="180" y="147" class="note">length(r)</text>
+                <g class="second">
+                  <rect class="mint" x="132" y="91" width="96" height="28" rx="4"/>
+                  <text x="180" y="110" class="teal">area(r)</text>
+                </g>
+                <g class="third">
+                  <text x="299" y="97">π × 3²</text>
+                  <text x="299" y="124" class="teal" font-size="20">9π</text>
+                </g>
+                <text x="59" y="181" class="note">Problem</text>
+                <text x="180" y="181" class="note">Retrieve tool</text>
+                <text x="299" y="181" class="note">Calculate</text>
+              </svg>
+              <div class="citation">
+                <p class="authors">Yubo Ma, Zhibin Gou, Junheng Hao, <strong>Ruochen Xu</strong>, Shuohang Wang, Liangming Pan, Yujiu Yang, Yixin Cao, Aixin Sun</p>
+                <p class="summary">SciAgent retrieves relevant tools, reads their documentation and decides whether to call a tool to solve a scientific problem.</p>
+                <div class="links">
+                  <a href="https://aclanthology.org/2024.emnlp-main.880/">Paper</a>
+                  <a href="https://www.microsoft.com/en-us/research/publication/sciagent-tool-augmented-language-models-for-scientific-reasoning/">Project</a>
+                </div>
+              </div>
             </div>
-          </div>
-        </article>
-
-        <article id="geval">
-          <svg viewBox="0 0 360 204" role="img" aria-label="GPT-4 applies a rubric. Rating probabilities of 0.1, 0.6 and 0.3 for scores 3, 4 and 5 give an expected score of 4.2.">
-            <text class="bold" x="85" y="29">Evaluation steps</text>
-            <g class="first">
-              <rect class="paper" x="23" y="46" width="124" height="108" rx="4"/>
-              <path class="light" d="M61 73H128M61 100H113M61 127H121"/>
-              <path class="route" d="M35 72L41 78L51 65M35 99L41 105L51 92M35 126L41 132L51 119"/>
-            </g>
-            <text class="note" x="85" y="181">GPT-4 rubric</text>
-            <path class="line" d="M158 101H185M178 95L185 101L178 107"/>
-            <text class="bold" x="267" y="29">Rating probability</text>
-            <path class="light" d="M200 120H335"/>
-            <path class="teal grow" d="M257 120V108H275V120ZM284 120V48H302V120ZM311 120V84H329V120Z"/>
-            <text x="212" y="139">1</text><text x="239" y="139">2</text><text x="266" y="139">3</text><text x="293" y="139">4</text><text x="320" y="139">5</text>
-            <g class="third">
-              <text x="266" y="101" class="note">.1</text><text x="293" y="63" fill="white" font-size="13">.6</text><text x="320" y="77" class="note">.3</text>
-              <text x="267" y="181" class="teal">Score = 4.2 / 5</text>
-            </g>
-          </svg>
-          <div class="citation">
-            <p class="venue">EMNLP 2023</p>
-            <h3><a href="https://aclanthology.org/2023.emnlp-main.153/">G-Eval: NLG Evaluation Using GPT-4 with Better Human Alignment</a></h3>
-            <p class="authors">Yang Liu, Dan Iter, Yichong Xu, Shuohang Wang, <strong>Ruochen Xu</strong>, Chenguang Zhu</p>
-            <p class="summary">GPT-4 turns evaluation criteria into a sequence of checks. G-Eval uses the probabilities of the possible ratings to compute a weighted score.</p>
-            <div class="links">
-              <a href="https://aclanthology.org/2023.emnlp-main.153/">Paper</a>
-              <a href="https://github.com/nlpyang/geval">Code</a>
-            </div>
-          </div>
+          </details>
         </article>
 
         <article id="vidil">
-          <svg viewBox="0 0 360 204" role="img" aria-label="Three frames are described in order. A language model uses these descriptions to answer where the ball ended up.">
-            <g id="frame">
-              <rect x="20" y="19" width="92" height="69" rx="3" class="paper"/>
-              <path class="light" d="M25 77H107"/>
-              <path class="mint" d="M61 52L65 77H93L97 52Z"/>
-            </g>
-            <g class="first">
-              <circle cx="43" cy="59" r="9" class="gold"/>
-              <text x="66" y="109">Beside</text>
-            </g>
-            <g class="second">
-              <use href="#frame" x="114"/>
-              <circle cx="193" cy="36" r="9" class="gold"/>
-              <text x="180" y="109">Above</text>
-            </g>
-            <g class="third">
-              <use href="#frame" x="228"/>
-              <circle cx="307" cy="63" r="9" class="gold"/>
-              <path class="line dotted" d="M289 52H325"/>
-              <text x="294" y="109">Inside</text>
-            </g>
-            <path class="route trace" pathLength="1" d="M32 126H328L320 120M328 126L320 132"/>
-            <text x="180" y="155" class="note">Where did the ball end up?</text>
-            <text x="180" y="181" class="teal third">In the cup.</text>
-          </svg>
-          <div class="citation">
-            <p class="venue">NeurIPS 2022</p>
-            <h3><a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/381ceeae4a1feb1abc59c773f7e61839-Abstract-Conference.html">Language Models with Image Descriptors are Strong Few-Shot Video-Language Learners</a></h3>
-            <p class="authors">Zhenhailong Wang, Manling Li, <strong>Ruochen Xu</strong>, Luowei Zhou, Jie Lei, Xudong Lin, Shuohang Wang, Ziyi Yang, Chenguang Zhu, Derek Hoiem, Shih-Fu Chang, Mohit Bansal, Heng Ji</p>
-            <p class="summary">VidIL converts video frames into captions and descriptions of objects and events. A language model reads them in time order alongside a few examples to answer questions about the video.</p>
-            <div class="links">
-              <a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/381ceeae4a1feb1abc59c773f7e61839-Abstract-Conference.html">Paper</a>
-              <a href="https://github.com/MikeWangWZHL/VidIL">Code</a>
+          <details>
+            <summary>
+              <span class="venue">NeurIPS 2022</span>
+              <span class="paper-title">Language Models with Image Descriptors are Strong Few-Shot Video-Language Learners</span>
+            </summary>
+            <div class="paper-body">
+              <svg viewBox="0 0 360 204" role="img" aria-label="Three frames are described in order. A language model uses these descriptions to answer where the ball ended up.">
+                <g id="frame">
+                  <rect x="20" y="19" width="92" height="69" rx="3" class="paper"/>
+                  <path class="light" d="M25 77H107"/>
+                  <path class="mint" d="M61 52L65 77H93L97 52Z"/>
+                </g>
+                <g class="first">
+                  <circle cx="43" cy="59" r="9" class="gold"/>
+                  <text x="66" y="109">Beside</text>
+                </g>
+                <g class="second">
+                  <use href="#frame" x="114"/>
+                  <circle cx="193" cy="36" r="9" class="gold"/>
+                  <text x="180" y="109">Above</text>
+                </g>
+                <g class="third">
+                  <use href="#frame" x="228"/>
+                  <circle cx="307" cy="63" r="9" class="gold"/>
+                  <path class="line dotted" d="M289 52H325"/>
+                  <text x="294" y="109">Inside</text>
+                </g>
+                <path class="route trace" pathLength="1" d="M32 126H328L320 120M328 126L320 132"/>
+                <text x="180" y="155" class="note">Where did the ball end up?</text>
+                <text x="180" y="181" class="teal third">In the cup.</text>
+              </svg>
+              <div class="citation">
+                <p class="authors">Zhenhailong Wang, Manling Li, <strong>Ruochen Xu</strong>, Luowei Zhou, Jie Lei, Xudong Lin, Shuohang Wang, Ziyi Yang, Chenguang Zhu, Derek Hoiem, Shih-Fu Chang, Mohit Bansal, Heng Ji</p>
+                <p class="summary">VidIL converts video frames into captions and descriptions of objects and events. A language model reads them in time order alongside a few examples to answer questions about the video.</p>
+                <div class="links">
+                  <a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/381ceeae4a1feb1abc59c773f7e61839-Abstract-Conference.html">Paper</a>
+                  <a href="https://github.com/MikeWangWZHL/VidIL">Code</a>
+                </div>
+              </div>
             </div>
-          </div>
+          </details>
         </article>
 
         <article id="clip-event">
-          <svg viewBox="0 0 360 204" role="img" aria-label="A passes a ball to B. Reversing the giver and receiver produces a hard negative caption for training.">
-            <g class="line">
-              <circle class="mint" cx="99" cy="43" r="15"/>
-              <path d="M99 58V90L81 114M99 90L114 114M81 80L99 65L127 66"/>
-              <circle class="paper" cx="261" cy="43" r="15"/>
-              <path d="M261 58V90L245 114M261 90L279 114M232 66L261 65L278 80"/>
-            </g>
-            <text x="99" y="48" class="teal">A</text>
-            <text x="261" y="48" class="bold">B</text>
-            <path class="light dotted" d="M137 61H222M215 55L222 61L215 67"/>
-            <circle class="gold move ball" cx="179" cy="61" r="9"/>
-            <g class="second">
-              <path class="route" d="M68 143L74 149L85 135"/>
-              <text x="187" y="148" class="teal">A passes the ball to B.</text>
-            </g>
-            <g class="third">
-              <path stroke="#a35019" stroke-width="3" d="M70 170L82 182M82 170L70 182"/>
-              <text x="187" y="181">B passes the ball to A.</text>
-            </g>
-          </svg>
-          <div class="citation">
-            <p class="venue">CVPR 2022</p>
-            <h3><a href="https://arxiv.org/abs/2201.05078">CLIP-Event: Connecting Text and Images with Event Structures</a></h3>
-            <p class="authors">Manling Li, <strong>Ruochen Xu</strong>, Shuohang Wang, Luowei Zhou, Xudong Lin, Chenguang Zhu, Michael Zeng, Heng Ji, Shih-Fu Chang</p>
-            <p class="summary">CLIP-Event trains on image captions that differ in who did what to whom. Swapping the participants teaches the model to distinguish their roles.</p>
-            <div class="links">
-              <a href="https://arxiv.org/abs/2201.05078">Paper</a>
+          <details>
+            <summary>
+              <span class="venue">CVPR 2022</span>
+              <span class="paper-title">CLIP-Event: Connecting Text and Images with Event Structures</span>
+            </summary>
+            <div class="paper-body">
+              <svg viewBox="0 0 360 204" role="img" aria-label="A passes a ball to B. Reversing the giver and receiver produces a hard negative caption for training.">
+                <g class="line">
+                  <circle class="mint" cx="99" cy="43" r="15"/>
+                  <path d="M99 58V90L81 114M99 90L114 114M81 80L99 65L127 66"/>
+                  <circle class="paper" cx="261" cy="43" r="15"/>
+                  <path d="M261 58V90L245 114M261 90L279 114M232 66L261 65L278 80"/>
+                </g>
+                <text x="99" y="48" class="teal">A</text>
+                <text x="261" y="48" class="bold">B</text>
+                <path class="light dotted" d="M137 61H222M215 55L222 61L215 67"/>
+                <circle class="gold move ball" cx="220" cy="61" r="9"/>
+                <g class="second">
+                  <path class="route" d="M68 143L74 149L85 135"/>
+                  <text x="187" y="148" class="teal">A passes the ball to B.</text>
+                </g>
+                <g class="third">
+                  <path stroke="#a35019" stroke-width="3" d="M70 170L82 182M82 170L70 182"/>
+                  <text x="187" y="181">B passes the ball to A.</text>
+                </g>
+              </svg>
+              <div class="citation">
+                <p class="authors">Manling Li, <strong>Ruochen Xu</strong>, Shuohang Wang, Luowei Zhou, Xudong Lin, Chenguang Zhu, Michael Zeng, Heng Ji, Shih-Fu Chang</p>
+                <p class="summary">CLIP-Event trains on image captions that differ in who did what to whom. Swapping the participants teaches the model to distinguish their roles.</p>
+                <div class="links">
+                  <a href="https://arxiv.org/abs/2201.05078">Paper</a>
+                </div>
+              </div>
             </div>
-          </div>
+          </details>
         </article>
 
         <article id="factual">
-          <svg viewBox="0 0 360 204" role="img" aria-label="A fact from the source says Ada joined in May. The corrector replaces June in the draft with May.">
-            <text class="bold" x="180" y="26">Source fact</text>
-            <g class="first">
-              <rect class="mint" x="28" y="42" width="71" height="31" rx="15"/>
-              <text x="63" y="62">Ada</text>
-              <path class="line" d="M100 58H139M218 58H260M253 53L260 58L253 63"/>
-              <text x="179" y="62" class="note">joined in</text>
-              <rect class="mint" x="262" y="42" width="71" height="31" rx="15"/>
-              <text x="297" y="62">May</text>
-            </g>
-            <g class="second">
-              <text x="63" y="116" class="note">Draft</text>
-              <text x="189" y="116">Ada joined in</text>
-              <text x="263" y="116">June.</text>
-              <path stroke="#b1521b" d="M242 111H282"/>
-            </g>
-            <g class="third">
-              <path class="route" d="M297 75V133Q297 143 285 143H262M267 138L262 143L267 148"/>
-              <text x="63" y="175" class="note">Corrected</text>
-              <text x="189" y="175">Ada joined in</text>
-              <text x="263" y="175" class="teal">May.</text>
-            </g>
-          </svg>
-          <div class="citation">
-            <p class="venue">NAACL 2021</p>
-            <h3><a href="https://aclanthology.org/2021.naacl-main.58/">Enhancing Factual Consistency of Abstractive Summarization</a></h3>
-            <p class="authors">Chenguang Zhu, William Hinthorn, <strong>Ruochen Xu</strong>, Qingkai Zeng, Michael Zeng, Xuedong Huang, Meng Jiang</p>
-            <p class="summary">FASum uses a graph of facts from the article to guide summarization. A separate corrector can repair factual errors in existing summaries by changing a few words.</p>
-            <div class="links">
-              <a href="https://aclanthology.org/2021.naacl-main.58/">Paper</a>
-              <a href="https://www.microsoft.com/en-us/research/publication/enhancing-factual-consistency-of-abstractive-summarization/">Project</a>
+          <details>
+            <summary>
+              <span class="venue">NAACL 2021</span>
+              <span class="paper-title">Enhancing Factual Consistency of Abstractive Summarization</span>
+            </summary>
+            <div class="paper-body">
+              <svg viewBox="0 0 360 204" role="img" aria-label="A fact from the source says Ada joined in May. The corrector replaces June in the draft with May.">
+                <text class="bold" x="180" y="26">Source fact</text>
+                <g class="first">
+                  <rect class="mint" x="28" y="42" width="71" height="31" rx="15"/>
+                  <text x="63" y="62">Ada</text>
+                  <path class="line" d="M100 58H139M218 58H260M253 53L260 58L253 63"/>
+                  <text x="179" y="62" class="note">joined in</text>
+                  <rect class="mint" x="262" y="42" width="71" height="31" rx="15"/>
+                  <text x="297" y="62">May</text>
+                </g>
+                <g class="second">
+                  <text x="63" y="116" class="note">Draft</text>
+                  <text x="189" y="116">Ada joined in</text>
+                  <text x="263" y="116">June.</text>
+                  <path stroke="#b1521b" d="M242 111H282"/>
+                </g>
+                <g class="third">
+                  <path class="route" d="M297 75V133Q297 143 285 143H262M267 138L262 143L267 148"/>
+                  <text x="63" y="175" class="note">Corrected</text>
+                  <text x="189" y="175">Ada joined in</text>
+                  <text x="263" y="175" class="teal">May.</text>
+                </g>
+              </svg>
+              <div class="citation">
+                <p class="authors">Chenguang Zhu, William Hinthorn, <strong>Ruochen Xu</strong>, Qingkai Zeng, Michael Zeng, Xuedong Huang, Meng Jiang</p>
+                <p class="summary">FASum uses a graph of facts from the article to guide summarization. A separate corrector can repair factual errors in existing summaries by changing a few words.</p>
+                <div class="links">
+                  <a href="https://aclanthology.org/2021.naacl-main.58/">Paper</a>
+                  <a href="https://www.microsoft.com/en-us/research/publication/enhancing-factual-consistency-of-abstractive-summarization/">Project</a>
+                </div>
+              </div>
             </div>
-          </div>
+          </details>
         </article>
 
         <article id="hmnet">
-          <svg viewBox="0 0 360 204" role="img" aria-label="Words are grouped by speaker turn, then the meeting encoder combines turns into a summary.">
-            <text class="bold" x="75" y="28">Words</text>
-            <text class="bold" x="187" y="28">Turns</text>
-            <text class="bold" x="293" y="28">Summary</text>
-            <g class="first">
-              <text x="24" y="69" class="teal">A</text><text x="24" y="117">B</text><text x="24" y="165" class="teal">A</text>
-              <path class="mint" d="M43 57H63V71H43ZM69 57H100V71H69ZM106 57H125V71H106ZM43 153H76V167H43ZM82 153H109V167H82Z"/>
-              <path class="paper" d="M43 105H58V119H43ZM64 105H83V119H64ZM89 105H114V119H89Z"/>
-            </g>
-            <g class="second">
-              <path class="light" d="M133 64H166M133 112H166M133 160H166M207 64L254 112L207 160M207 112H254"/>
-              <circle class="mint" cx="187" cy="64" r="17"/>
-              <circle class="paper" cx="187" cy="112" r="17"/>
-              <circle class="mint" cx="187" cy="160" r="17"/>
-              <text x="187" y="69">A₁</text><text x="187" y="117">B₁</text><text x="187" y="165">A₂</text>
-            </g>
-            <g class="third">
-              <rect class="paper" x="254" y="66" width="78" height="92" rx="4"/>
-              <path class="route" d="M268 86H309M268 100H318M268 114H302"/>
-              <path class="light" d="M268 128H316M268 140H295"/>
-            </g>
-          </svg>
-          <div class="citation">
-            <p class="venue">Findings of EMNLP 2020</p>
-            <h3><a href="https://aclanthology.org/2020.findings-emnlp.19/">A Hierarchical Network for Abstractive Meeting Summarization with Cross-Domain Pretraining</a></h3>
-            <p class="authors">Chenguang Zhu, <strong>Ruochen Xu</strong>, Michael Zeng, Xuedong Huang</p>
-            <p class="summary">A hierarchical encoder groups words into speaking turns and tracks each speaker’s role. Pretraining on news summaries helps the model learn from limited meeting data.</p>
-            <div class="links">
-              <a href="https://aclanthology.org/2020.findings-emnlp.19/">Paper</a>
-              <a href="https://github.com/microsoft/HMNet">Code</a>
+          <details>
+            <summary>
+              <span class="venue">Findings of EMNLP 2020</span>
+              <span class="paper-title">A Hierarchical Network for Abstractive Meeting Summarization with Cross-Domain Pretraining</span>
+            </summary>
+            <div class="paper-body">
+              <svg viewBox="0 0 360 204" role="img" aria-label="Words are grouped by speaker turn, then the meeting encoder combines turns into a summary.">
+                <text class="bold" x="75" y="28">Words</text>
+                <text class="bold" x="187" y="28">Turns</text>
+                <text class="bold" x="293" y="28">Summary</text>
+                <g class="first">
+                  <text x="24" y="69" class="teal">A</text><text x="24" y="117">B</text><text x="24" y="165" class="teal">A</text>
+                  <path class="mint" d="M43 57H63V71H43ZM69 57H100V71H69ZM106 57H125V71H106ZM43 153H76V167H43ZM82 153H109V167H82Z"/>
+                  <path class="paper" d="M43 105H58V119H43ZM64 105H83V119H64ZM89 105H114V119H89Z"/>
+                </g>
+                <g class="second">
+                  <path class="light" d="M133 64H166M133 112H166M133 160H166M207 64L254 112L207 160M207 112H254"/>
+                  <circle class="mint" cx="187" cy="64" r="17"/>
+                  <circle class="paper" cx="187" cy="112" r="17"/>
+                  <circle class="mint" cx="187" cy="160" r="17"/>
+                  <text x="187" y="69">A₁</text><text x="187" y="117">B₁</text><text x="187" y="165">A₂</text>
+                </g>
+                <g class="third">
+                  <rect class="paper" x="254" y="66" width="78" height="92" rx="4"/>
+                  <path class="route" d="M268 86H309M268 100H318M268 114H302"/>
+                  <path class="light" d="M268 128H316M268 140H295"/>
+                </g>
+              </svg>
+              <div class="citation">
+                <p class="authors">Chenguang Zhu, <strong>Ruochen Xu</strong>, Michael Zeng, Xuedong Huang</p>
+                <p class="summary">A hierarchical encoder groups words into speaking turns and tracks each speaker’s role. Pretraining on news summaries helps the model learn from limited meeting data.</p>
+                <div class="links">
+                  <a href="https://aclanthology.org/2020.findings-emnlp.19/">Paper</a>
+                  <a href="https://github.com/microsoft/HMNet">Code</a>
+                </div>
+              </div>
             </div>
-          </div>
+          </details>
         </article>
 
         <article id="cross-embed">
-          <svg viewBox="0 0 360 204" role="img" aria-label="Word vectors map from English into a second language and back. The return vector should be close to its starting point.">
-            <text class="bold" x="77" y="26">English</text><text class="bold" x="283" y="26">French</text>
-            <path class="light" d="M21 46V169H132M228 46V169H339"/>
-            <g fill="#afc5ca" id="cloud">
-              <circle cx="48" cy="74" r="5"/><circle cx="68" cy="59" r="4"/>
-              <circle cx="39" cy="92" r="4"/><circle cx="60" cy="132" r="5"/>
-              <circle cx="106" cy="143" r="4"/><circle cx="120" cy="122" r="5"/>
-              <circle cx="114" cy="61" r="4"/><circle cx="85" cy="151" r="4"/>
-            </g>
-            <use href="#cloud" transform="translate(206 0) rotate(15 78 100)"/>
-            <circle class="teal" cx="84" cy="95" r="6"/>
-            <text x="66" y="114">cat</text>
-            <path class="route trace" pathLength="1" d="M92 92Q180 22 282 92L272 91M282 92L279 82"/>
-            <text class="note" x="180" y="45">Map</text>
-            <g class="second">
-              <circle class="gold" cx="290" cy="95" r="6"/>
-              <text x="311" y="114">chat</text>
-            </g>
-            <g class="third">
-              <path class="line" d="M282 101Q180 170 95 105M105 105L95 105L99 114"/>
-              <circle cx="87" cy="102" r="6" fill="none" stroke="#00766e"/>
-            </g>
-            <text x="180" y="156" class="note">Map back</text>
-            <text x="180" y="192" class="teal">Minimize round-trip error</text>
-          </svg>
-          <div class="citation">
-            <p class="venue">EMNLP 2018</p>
-            <h3><a href="https://aclanthology.org/D18-1268/">Unsupervised Cross-Lingual Transfer of Word Embedding Spaces</a></h3>
-            <p class="authors"><strong>Ruochen Xu</strong>, Yiming Yang, Naoki Otani, Yuexin Wu</p>
-            <p class="summary">Two mappings align word distributions across languages. Mapping a word back to its starting point helps preserve meaning without a bilingual dictionary.</p>
-            <div class="links">
-              <a href="https://aclanthology.org/D18-1268/">Paper</a>
-              <a href="https://github.com/xrc10/unsup-cross-lingual-embedding-transfer">Code</a>
+          <details>
+            <summary>
+              <span class="venue">EMNLP 2018</span>
+              <span class="paper-title">Unsupervised Cross-Lingual Transfer of Word Embedding Spaces</span>
+            </summary>
+            <div class="paper-body">
+              <svg viewBox="0 0 360 204" role="img" aria-label="Word vectors map from English into a second language and back. The return vector should be close to its starting point.">
+                <text class="bold" x="77" y="26">English</text><text class="bold" x="283" y="26">French</text>
+                <path class="light" d="M21 46V169H132M228 46V169H339"/>
+                <g fill="#afc5ca" id="cloud">
+                  <circle cx="48" cy="74" r="5"/><circle cx="68" cy="59" r="4"/>
+                  <circle cx="39" cy="92" r="4"/><circle cx="60" cy="132" r="5"/>
+                  <circle cx="106" cy="143" r="4"/><circle cx="120" cy="122" r="5"/>
+                  <circle cx="114" cy="61" r="4"/><circle cx="85" cy="151" r="4"/>
+                </g>
+                <use href="#cloud" transform="translate(206 0) rotate(15 78 100)"/>
+                <circle class="teal" cx="84" cy="95" r="6"/>
+                <text x="66" y="114">cat</text>
+                <path class="route trace" pathLength="1" d="M92 92Q180 22 282 92L272 91M282 92L279 82"/>
+                <text class="note" x="180" y="45">Map</text>
+                <g class="second">
+                  <circle class="gold" cx="290" cy="95" r="6"/>
+                  <text x="311" y="114">chat</text>
+                </g>
+                <g class="third">
+                  <path class="line" d="M282 101Q180 170 95 105M105 105L95 105L99 114"/>
+                  <circle cx="87" cy="102" r="6" fill="none" stroke="#00766e"/>
+                </g>
+                <text x="180" y="156" class="note">Map back</text>
+                <text x="180" y="192" class="teal">Minimize round-trip error</text>
+              </svg>
+              <div class="citation">
+                <p class="authors"><strong>Ruochen Xu</strong>, Yiming Yang, Naoki Otani, Yuexin Wu</p>
+                <p class="summary">Two mappings align word distributions across languages. Mapping a word back to its starting point helps preserve meaning without a bilingual dictionary.</p>
+                <div class="links">
+                  <a href="https://aclanthology.org/D18-1268/">Paper</a>
+                  <a href="https://github.com/xrc10/unsup-cross-lingual-embedding-transfer">Code</a>
+                </div>
+              </div>
             </div>
-          </div>
+          </details>
         </article>
 
         <article id="cross-distill">
-          <svg viewBox="0 0 360 204" role="img" aria-label="The class probabilities of an English teacher guide a French student classifier on a translated text.">
-            <text class="bold" x="77" y="27">English teacher</text>
-            <text class="bold" x="283" y="27">French student</text>
-            <rect class="paper" x="18" y="43" width="118" height="32" rx="4"/>
-            <text x="77" y="64">“A great film”</text>
-            <rect class="paper" x="224" y="43" width="118" height="32" rx="4"/>
-            <text x="283" y="64">“Un super film”</text>
-            <path class="light dotted" d="M138 59H221"/>
-            <path class="light" d="M31 152H123M237 152H329"/>
-            <g class="first">
-              <path class="teal" d="M43 152V145H61V152ZM68 152V138H86V152ZM93 152V103H111V152Z"/>
-            </g>
-            <g class="second">
-              <text x="180" y="108" class="note">Soft labels</text>
-              <path class="line" d="M133 121H227M221 116L227 121L221 126"/>
-            </g>
-            <g class="mint">
-              <rect class="move negative" x="249" y="145" width="18" height="7"/>
-              <rect class="move neutral" x="274" y="138" width="18" height="14"/>
-              <rect class="move positive" x="299" y="103" width="18" height="49"/>
-            </g>
-            <text x="52 77 102" y="178" class="note">−0+</text>
-            <text x="258 283 308" y="178" class="note">−0+</text>
-          </svg>
-          <div class="citation">
-            <p class="venue">ACL 2017</p>
-            <h3><a href="https://aclanthology.org/P17-1130/">Cross-Lingual Distillation for Text Classification</a></h3>
-            <p class="authors"><strong>Ruochen Xu</strong>, Yiming Yang</p>
-            <p class="summary">A classifier assigns class probabilities to a document in one language. Those probabilities supervise a second classifier on the translation, without requiring labels in the new language.</p>
-            <div class="links">
-              <a href="https://aclanthology.org/P17-1130/">Paper</a>
-              <a href="https://github.com/xrc10/cross-distill">Code</a>
+          <details>
+            <summary>
+              <span class="venue">ACL 2017</span>
+              <span class="paper-title">Cross-Lingual Distillation for Text Classification</span>
+            </summary>
+            <div class="paper-body">
+              <svg viewBox="0 0 360 204" role="img" aria-label="The class probabilities of an English teacher guide a French student classifier on a translated text.">
+                <text class="bold" x="77" y="27">English teacher</text>
+                <text class="bold" x="283" y="27">French student</text>
+                <rect class="paper" x="18" y="43" width="118" height="32" rx="4"/>
+                <text x="77" y="64">“A great film”</text>
+                <rect class="paper" x="224" y="43" width="118" height="32" rx="4"/>
+                <text x="283" y="64">“Un super film”</text>
+                <path class="light dotted" d="M138 59H221"/>
+                <path class="light" d="M31 152H123M237 152H329"/>
+                <g class="first">
+                  <path class="teal" d="M43 152V145H61V152ZM68 152V138H86V152ZM93 152V103H111V152Z"/>
+                </g>
+                <g class="second">
+                  <text x="180" y="108" class="note">Soft labels</text>
+                  <path class="line" d="M133 121H227M221 116L227 121L221 126"/>
+                </g>
+                <g class="mint">
+                  <rect class="move negative" x="249" y="145" width="18" height="7"/>
+                  <rect class="move neutral" x="274" y="138" width="18" height="14"/>
+                  <rect class="move positive" x="299" y="103" width="18" height="49"/>
+                </g>
+                <text x="52 77 102" y="178" class="note">−0+</text>
+                <text x="258 283 308" y="178" class="note">−0+</text>
+              </svg>
+              <div class="citation">
+                <p class="authors"><strong>Ruochen Xu</strong>, Yiming Yang</p>
+                <p class="summary">A classifier assigns class probabilities to a document in one language. Those probabilities supervise a second classifier on the translation, without requiring labels in the new language.</p>
+                <div class="links">
+                  <a href="https://aclanthology.org/P17-1130/">Paper</a>
+                  <a href="https://github.com/xrc10/cross-distill">Code</a>
+                </div>
+              </div>
             </div>
-          </div>
+          </details>
         </article>
       </section>
     </main>
